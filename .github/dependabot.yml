@@ -25,3 +25,7 @@ updates:
       # Dependabot adds none, and this keeps its subjects consistent with
       # the rest of the history.
       prefix: "deps"
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
