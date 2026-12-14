@@ -25,3 +25,11 @@ updates:
       # Dependabot adds none, and this keeps its subjects consistent with
       # the rest of the history.
       prefix: "deps"
+    # The CodeQL sub-actions (init, analyze, upload-sarif) ship as one
+    # action and must move together. Split bumps fail the CodeQL
+    # workflow until the other half lands, so Dependabot opens one
+    # grouped pull request for all of them.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
