@@ -19,6 +19,13 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # CodeQL requires every github/codeql-action step in a workflow to use
+    # the same version. One pull request per sub-action leaves init and
+    # analyze out of step, so group them into a single update.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
     open-pull-requests-limit: 5
     commit-message:
       # The commit-attribution workflow rejects AI attribution trailers.
